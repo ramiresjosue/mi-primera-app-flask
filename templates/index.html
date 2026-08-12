@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Tareas con Flask</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .contenedor {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 420px;
+        }
+        h1 {
+            color: #333333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .formulario {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+        button.btn-agregar {
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            background-color: #f9f9f9;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 5px solid #4a90e2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        li.completada {
+            border-left-color: #2ecc71;
+            background-color: #f0fbf5;
+        }
+        li.completada .texto-tarea {
+            text-decoration: line-through;
+            color: #2ecc71;
+        }
+        .acciones {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-completar {
+            background-color: #2ecc71;
+            color: white;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .btn-eliminar {
+            background-color: #ff4d4d;
+            color: white;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Mi Lista de Tareas</h1>
+        <form class="formulario" action="/agregar" method="POST">
+            <input type="text" name="tarea" placeholder="Escribe una nueva tarea..." required>
+            <button type="submit" class="btn-agregar">Agregar</button>
+        </form>
+        <ul>
+            {% for tarea in lista_tareas %}
+                <li class="{% if tarea.completada %}completada{% endif %}">
+                    <span class="texto-tarea">{{ tarea.texto }}</span>
+                    <div class="acciones">
+                        <a href="{{ url_for('completar', indice=loop.index0) }}" class="btn-completar">
+                            {% if tarea.completada %}Deshacer{% else %}Listo{% endif %}
+                        </a>
+                        <a href="{{ url_for('eliminar', indice=loop.index0) }}" class="btn-eliminar">Eliminar</a>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
